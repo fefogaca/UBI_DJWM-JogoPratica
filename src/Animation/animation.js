@@ -4,12 +4,15 @@ const loader = new THREE.TextureLoader();
 
 // carrega as imagens numeradas: "prefixo1.png", "prefixo2.png", ..., "prefixoN.png"
 export async function criarAnimacao(prefixo, numImagens, imagesPerSecond = 12) {
-    const images = [];
-
+    // pede as imagens todas ao mesmo tempo, uma a uma demorava muito no github pages
+    const pedidos = [];
     for (let i = 1; i <= numImagens; i++) {
-        const textura = await loader.loadAsync(`${prefixo}${i}.png`);
+        pedidos.push(loader.loadAsync(`${prefixo}${i}.png`));
+    }
+
+    const images = await Promise.all(pedidos);
+    for (const textura of images) {
         textura.colorSpace = THREE.SRGBColorSpace;
-        images.push(textura);
     }
 
     return { images, imagesPerSecond, loop: true };
