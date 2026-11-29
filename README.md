@@ -1,35 +1,44 @@
 ![UBI](images/ubi-banner.png)
 
-# Jogo Prático — DJWM
+# Jogo 3D
 
-Repositório com os jogos feitos nas aulas práticas. Cada jogo e cada ficha está numa branch própria; o `main` serve só para explicar onde está cada coisa.
+Jogo 3D no browser, feito a partir da ficha 9. O Three.js desenha a cena, o Rapier (versão 3D) trata da física e o Vite serve as páginas. O jogo 2D está na branch [`jogo2d`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/jogo2d).
 
 ## Contexto
 
 Trabalho da disciplina de **Desenvolvimento de Jogos Web e Móveis** — Informática Web, Móvel e na Nuvem, UBI 2025/2026, professor Nuno Carapito.
 
-## Branches
-
-| Branch | O que tem |
-|---|---|
-| [`jogo2d`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/jogo2d) | **Desert Run**, o jogo de plataformas 2D terminado (fichas 1 a 8) |
-| [`ficha5`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/ficha5) … [`ficha8`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/ficha8) | O jogo 2D no fim de cada ficha |
-| [`jogo3d`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/jogo3d) | O jogo 3D, que vai crescendo a cada ficha nova |
-| [`ficha9`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/ficha9) | Primeira ficha do 3D: modelo, animações, câmara, movimento e Game Manager |
-
-## Como entrar numa branch
+## Início rápido
 
 ```bash
-git clone https://github.com/fefogaca/UBI_DJWM-JogoPratica.git
+git clone -b jogo3d https://github.com/fefogaca/UBI_DJWM-JogoPratica.git
 cd UBI_DJWM-JogoPratica
-git checkout jogo3d   # ou jogo2d, ficha9, ...
 npm install
 npm run dev
 ```
 
-Também dá para clonar logo a branch que interessa: `git clone -b jogo2d https://github.com/fefogaca/UBI_DJWM-JogoPratica.git`.
+Abre [http://localhost:5173/nivel1.html](http://localhost:5173/nivel1.html).
 
-A versão 2D está publicada em [fefogaca.github.io/UBI_DJWM-JogoPratica](https://fefogaca.github.io/UBI_DJWM-JogoPratica/).
+Para gerar a versão estática: `npm run build` e `npm run preview`.
+
+## Jogar
+
+Move com **W** / **A** / **S** / **D** ou com as setas e salta com **Espaço**. A câmara vai atrás do soldado. O chão tem paredes à volta: as duas de pedra veem-se, as outras duas são invisíveis. A música começa na primeira tecla.
+
+No painel **Inspector** dá para mudar a velocidade, o salto e a gravidade. Com a velocidade acima de 4 o soldado corre, abaixo disso anda.
+
+## Estrutura
+
+| Ficheiro | Responsabilidade |
+|---|---|
+| `nivel1.html`, `src/Scenes/nivel1.js` | Cena do nível 1 |
+| `src/Prefabs/player.js` | Carrega o modelo `Soldier.glb` e as animações |
+| `src/Prefabs/ground.js`, `parede.js` | Chão e paredes com collider |
+| `src/Scripts/Player.js`, `Input.js` | Movimento e salto |
+| `src/Scripts/CharacterController.js` | Cápsula e movimento com o character controller do Rapier |
+| `src/Scripts/Animator.js`, `src/Animation/` | Animações (Idle, Walk, Run) com o AnimationMixer |
+| `src/Scripts/GameManager.js`, `Time.js` | Pausa e música de fundo |
+| `public/assets/` | Modelos, texturas e sons |
 
 ## Autor
 
