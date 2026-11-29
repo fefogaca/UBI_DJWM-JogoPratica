@@ -1,3 +1,4 @@
+import './hud.css';
 import RAPIER from '@dimforge/rapier3d-compat';
 import GUI from 'lil-gui';
 import * as THREE from 'three';
@@ -9,6 +10,7 @@ import { Animator } from '../Scripts/Animator.js';
 import { CharacterController } from '../Scripts/CharacterController.js';
 import { GameManager } from '../Scripts/GameManager.js';
 import { Player } from '../Scripts/Player.js';
+import { SceneManager } from '../Scripts/SceneManager.js';
 import { Time } from '../Scripts/Time.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -67,6 +69,7 @@ const paredes = [
 scene.add(...paredes);
 
 const gameManager = new GameManager();
+gameManager.pauseMenu = document.querySelector('#pauseMenu');
 
 // o browser só deixa tocar som depois de interagir com a página
 gameManager.music.loop = true;
@@ -76,20 +79,28 @@ window.addEventListener('keydown', () => gameManager.playMusic('assets/Sounds/mu
 const playerScript = new Player(player);
 const playerAnimator = new Animator(player, playerController);
 
-const scripts = [playerScript, playerAnimator];
+const scripts = [playerScript, playerAnimator, gameManager];
+
+document.querySelector('#btnResume').addEventListener('click', (evento) => {
+    evento.currentTarget.blur(); // tira o foco do botão por causa do Espaço
+    gameManager.pause(false);
+});
+document.querySelector('#btnMenu').addEventListener('click', () => {
+    SceneManager.loadScene('index');
+});
 
 // inspector gui
 const gui = new GUI({ title: 'Inspector' });
-gui.add(playerScript, 'speed', 0, 20, 0.1);
-gui.add(playerScript, 'jumpSpeed', 0, 20, 0.1);
-gui.add(playerScript, 'gravity', 0, 50, 0.1);
-gui.add(playerAnimator, 'currentState').listen();
-gui.add(playerAnimator.parameters, 'speed', 0, 20, 0.01).listen();
+gui.add(playerScript, 'speed', 0, 20, 0.1).name('Speed');
+gui.add(playerScript, 'jumpSpeed', 0, 20, 0.1).name('Jump speed');
+gui.add(playerScript, 'gravity', 0, 50, 0.1).name('Gravity');
+gui.add(playerAnimator, 'currentState').name('State').listen();
+gui.add(playerAnimator.parameters, 'speed', 0, 20, 0.01).name('Animator speed').listen();
 
 // com o muted a música continua a tocar por baixo, só não se ouve
 const opcoes = { musica: true };
-gui.add(opcoes, 'musica').name('música').onChange((ligada) => (gameManager.music.muted = !ligada));
-gui.add(gameManager.music, 'volume', 0, 1, 0.01);
+gui.add(opcoes, 'musica').name('Music').onChange((ligada) => (gameManager.music.muted = !ligada));
+gui.add(gameManager.music, 'volume', 0, 1, 0.01).name('Volume');
 
 // ciclo de jogo
 let previousTime = performance.now();
