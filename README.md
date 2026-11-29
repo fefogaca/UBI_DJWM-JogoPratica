@@ -23,7 +23,7 @@ Para gerar a versão estática: `npm run build` e `npm run preview`.
 
 ## Jogar
 
-Move com **W** / **A** / **S** / **D** ou com as setas e salta com **Espaço**. A câmara vai atrás do soldado. O chão tem paredes à volta: as duas de pedra veem-se, as outras duas são invisíveis. A música começa na primeira tecla.
+Move com **W** / **A** / **S** / **D** ou com as setas e salta com **Espaço**. A câmara vai atrás do soldado. O chão tem paredes à volta: as duas de pedra veem-se, as outras duas são invisíveis. A música começa na primeira tecla. **Esc** pausa o jogo e abre o menu de pausa; a música também para.
 
 No painel **Inspector** dá para mudar a velocidade, o salto e a gravidade, ligar ou desligar a música e mudar o volume. Com a velocidade acima de 4 o soldado corre, abaixo disso anda.
 
@@ -38,7 +38,7 @@ No painel **Inspector** dá para mudar a velocidade, o salto e a gravidade, liga
 | `src/Scripts/Player.js`, `Input.js` | Movimento e salto |
 | `src/Scripts/CharacterController.js` | Cápsula e movimento com o character controller do Rapier |
 | `src/Scripts/Animator.js`, `src/Animation/` | Animações (Idle, Walk, Run) com o AnimationMixer |
-| `src/Scripts/GameManager.js`, `Time.js` | Pausa e música de fundo |
+| `src/Scripts/GameManager.js`, `Time.js` | Pausa, menu de pausa e música de fundo |
 | `public/assets/` | Modelos, texturas e sons |
 
 ## Autor

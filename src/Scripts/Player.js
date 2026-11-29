@@ -18,6 +18,8 @@ export class Player {
     }
 
     update(dt) {
+        if (dt === 0) return; // em pausa ignora o teclado
+
         if (this.#characterController.isGrounded) {
             // "para a frente" no Three.js é o -Z, por isso o Vertical vai com o sinal trocado
             this.#moveDirection.set(Input.getAxis('Horizontal'), 0.0, -Input.getAxis('Vertical'));
