@@ -5,37 +5,52 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Jogo Prático — DJWM</title>
         <style>
+            html {
+                font-size: min(calc(100vw / 120), calc(100vh / 67.5));
+            }
+
             body {
                 margin: 0;
-                min-height: 100vh;
+                font-family: sans-serif;
+            }
+
+            #gui {
+                position: fixed;
+                inset: 0;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
                 gap: 1rem;
-                font-family: sans-serif;
                 background: #314d79;
             }
 
-            h1 {
+            #gui h1 {
                 margin: 0 0 1rem;
                 color: white;
+                font-size: 2rem;
             }
 
-            a {
+            #gui button {
                 width: 10rem;
-                padding: 0.4rem 0;
-                text-align: center;
-                color: black;
-                text-decoration: none;
-                background: #efefef;
-                border-radius: 3px;
+                height: 1.875rem;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+
+            @media (max-width: 700px) {
+                html {
+                    font-size: 16px;
+                }
             }
         </style>
     </head>
     <body>
-        <h1>Jogo Prático — DJWM</h1>
-        <a href="jogo2d/">Jogo 2D</a>
-        <a href="jogo3d/">Jogo 3D</a>
+        <!-- menu da raiz do site: escolhe qual dos jogos abrir -->
+        <main id="gui">
+            <h1>Escolhe o jogo</h1>
+            <button type="button" onclick="location.href = 'jogo2d/'">Jogo 2D</button>
+            <button type="button" onclick="location.href = 'jogo3d/'">Jogo 3D</button>
+        </main>
     </body>
 </html>
