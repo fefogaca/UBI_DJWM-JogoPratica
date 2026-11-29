@@ -86,6 +86,11 @@ gui.add(playerScript, 'gravity', 0, 50, 0.1);
 gui.add(playerAnimator, 'currentState').listen();
 gui.add(playerAnimator.parameters, 'speed', 0, 20, 0.01).listen();
 
+// com o muted a música continua a tocar por baixo, só não se ouve
+const opcoes = { musica: true };
+gui.add(opcoes, 'musica').name('música').onChange((ligada) => (gameManager.music.muted = !ligada));
+gui.add(gameManager.music, 'volume', 0, 1, 0.01);
+
 // ciclo de jogo
 let previousTime = performance.now();
 
