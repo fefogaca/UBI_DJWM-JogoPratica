@@ -1,11 +1,10 @@
 import * as THREE from 'three';
 
-// Igual ao Animator do 2D, mas em vez de trocar imagens usa o AnimationMixer
-// do Three.js para tocar as animações do modelo
+// Igual ao do 2D, mas usa o AnimationMixer para tocar as animações do modelo
 export class Animator {
     currentState = '';
     parameters = {};
-    transitionDuration = 0.2; // segundos a misturar uma animação com a seguinte
+    transitionDuration = 0.2; // segundos a passar de uma animação para a outra
     #controller;
     #mixer;
     #actions = {};
@@ -16,11 +15,10 @@ export class Animator {
         this.#controller = controller;
         this.parameters = { ...controller.parameters };
 
-        // uma "action" por estado, todas em loop (é o que vem por defeito)
         this.#mixer = new THREE.AnimationMixer(object);
         for (const [state, animationName] of Object.entries(controller.states)) {
             const animation = THREE.AnimationClip.findByName(object.userData.animations, animationName);
-            this.#actions[state] = this.#mixer.clipAction(animation);
+            this.#actions[state] = this.#mixer.clipAction(animation); // fica em loop
         }
 
         this.currentState = Object.keys(controller.states)[0];
@@ -40,7 +38,7 @@ export class Animator {
             }
         }
 
-        // 2) o mixer avança as animações o tempo que passou
+        // 2) avança o tempo das animações
         this.#mixer.update(dt);
     }
 
@@ -56,7 +54,7 @@ export class Animator {
         const previous = this.#actions[this.currentState];
         const next = this.#actions[name];
 
-        // em vez de saltar de repente, a anterior vai desaparecendo enquanto a nova entra
+        // a anterior desaparece aos poucos enquanto a nova aparece
         next.reset().play();
         previous.crossFadeTo(next, this.transitionDuration);
 
