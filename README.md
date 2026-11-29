@@ -23,7 +23,7 @@ Para gerar a versão estática: `npm run build` e `npm run preview`.
 
 ## Jogar
 
-Move com **A** / **D** ou com as setas e salta com **Espaço** (dá para fazer salto duplo). Com **Shift** premido anda devagar. **Esc** pausa o jogo e abre o menu de pausa; a música também para.
+Move com **A** / **D** ou com as setas e salta com **Espaço** (dá para fazer salto duplo). Com **Shift** premido anda devagar. **Esc** pausa o jogo e abre o menu de pausa; a música também para. No painel **Inspector** dá para ligar ou desligar a música e mudar o volume.
 
 Cada moeda vale 10 pontos e a pontuação fica no `localStorage` (volta a 0 quando se começa um jogo novo pelo menu). Há 3 vidas: cair do mapa tira uma e o jogador volta à última plataforma que pisou, ou à placa de checkpoint se já lhe tiver tocado. Sem vidas, vai para o ecrã de fim de jogo.
 

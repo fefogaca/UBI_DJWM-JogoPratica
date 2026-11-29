@@ -216,23 +216,27 @@ document.querySelector('#btnMenu').addEventListener('click', () => {
 
 // inspector gui
 const gui = new GUI({ title: 'Inspector' });
-gui.add(playerScript, 'movementSpeed', 0, 10, 0.1).name('Velocidade');
-gui.add(playerScript, 'jumpPower', 0, 100, 1).name('Força do salto');
+gui.add(playerScript, 'movementSpeed', 0, 10, 0.1).name('Speed');
+gui.add(playerScript, 'jumpPower', 0, 100, 1).name('Jump power');
 gui.add(gameManager, 'isPaused')
-    .name('Em pausa')
+    .name('Paused')
     .listen()
     .onChange((pausado) => (pausado ? gameManager.pauseGame() : gameManager.resumeGame()));
-gui.add(debugFisica.linhas, 'visible').name('Ver colliders');
+gui.add(debugFisica.linhas, 'visible').name('Show colliders');
+// com o muted a música continua a tocar por baixo, só não se ouve
+const opcoes = { musica: true };
+gui.add(opcoes, 'musica').name('Music').onChange((ligada) => (gameManager.music.muted = !ligada));
+gui.add(gameManager.music, 'volume', 0, 1, 0.01).name('Volume');
 // estado e velocidade são só para ver: readOnly em vez de disable() para não ficarem a cinzento
 function soLeitura(controller) {
     controller.domElement.querySelector('input').readOnly = true;
 }
 gui.domElement.style.setProperty('--string-color', '#ffffff'); // texto a branco em vez de verde
 
-soLeitura(gui.add(playerAnimator, 'currentState').name('Estado').listen());
+soLeitura(gui.add(playerAnimator, 'currentState').name('State').listen());
 
 const info = { velocidade: '0.0' }; // atualizado no ciclo de jogo
-soLeitura(gui.add(info, 'velocidade').name('Velocidade atual').listen());
+soLeitura(gui.add(info, 'velocidade').name('Current speed').listen());
 
 const PASSO_FIXO = 1 / 50; // 50 vezes por segundo
 fisica.timestep = PASSO_FIXO;
