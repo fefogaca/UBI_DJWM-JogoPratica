@@ -1,50 +1,35 @@
 ![UBI](images/ubi-banner.png)
 
-# Desert Run
+# Jogo Prático — DJWM
 
-Jogo de plataformas 2D no browser. O Three.js desenha a cena, o Rapier trata da física e o Vite serve as páginas: menu, nível, créditos e fim de jogo.
+Repositório com os jogos feitos nas aulas práticas. Cada jogo e cada ficha está numa branch própria; o `main` serve só para explicar onde está cada coisa.
 
 ## Contexto
 
 Trabalho da disciplina de **Desenvolvimento de Jogos Web e Móveis** — Informática Web, Móvel e na Nuvem, UBI 2025/2026, professor Nuno Carapito.
 
-## Início rápido
+## Branches
+
+| Branch | O que tem |
+|---|---|
+| [`jogo2d`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/jogo2d) | **Desert Run**, o jogo de plataformas 2D terminado (fichas 1 a 8) |
+| [`ficha5`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/ficha5) … [`ficha8`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/ficha8) | O jogo 2D no fim de cada ficha |
+| [`jogo3d`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/jogo3d) | O jogo 3D, que vai crescendo a cada ficha nova |
+| [`ficha9`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/ficha9) | Primeira ficha do 3D: modelo, animações, câmara, movimento e Game Manager |
+
+## Como entrar numa branch
 
 ```bash
 git clone https://github.com/fefogaca/UBI_DJWM-JogoPratica.git
 cd UBI_DJWM-JogoPratica
+git checkout jogo3d   # ou jogo2d, ficha9, ...
 npm install
 npm run dev
 ```
 
-Abre [http://localhost:5173](http://localhost:5173). **Jogar** entra no nível, **Créditos** mostra a ficha e **Sair** tenta fechar o separador.
+Também dá para clonar logo a branch que interessa: `git clone -b jogo2d https://github.com/fefogaca/UBI_DJWM-JogoPratica.git`.
 
-Para gerar a versão estática: `npm run build` e `npm run preview`.
-
-## Jogar
-
-Move com **A** / **D** ou com as setas e salta com **Espaço** (dá para fazer salto duplo). Com **Shift** premido anda devagar. **Esc** pausa o jogo e abre o menu de pausa; a música também para.
-
-Cada moeda vale 10 pontos e a pontuação fica no `localStorage` (volta a 0 quando se começa um jogo novo pelo menu). Há 3 vidas: cair do mapa tira uma e o jogador volta à última plataforma que pisou, ou à placa de checkpoint se já lhe tiver tocado. Sem vidas, vai para o ecrã de fim de jogo.
-
-Os esqueletos patrulham as plataformas: tocar-lhes de lado tira uma vida, saltar-lhes em cima mata-os (+20 pontos). O espinho no buraco entre as primeiras plataformas sobe e desce e não se pode pisar. A nuvem pequena larga uma caixa quando passa por cima do jogador.
-
-## Estrutura
-
-| Ficheiro | Responsabilidade |
-|---|---|
-| `index.html`, `nivel1.html`, `creditos.html`, `gameover.html` | Uma cena por página |
-| `src/Scripts/SceneManager.js` | Troca de cena |
-| `src/Scripts/Player.js`, `Input.js` | Movimento, vidas, respawn e checkpoint |
-| `src/Scripts/Animator.js`, `src/Animation/` | Animações do jogador (parado, andar, correr, saltar, morrer) |
-| `src/Scripts/GameManager.js`, `Time.js` | Pausa, menu de pausa e música |
-| `src/Scripts/Level1Manager.js`, `Clouds.js` | Cria as nuvens a partir dos prefabs e mexe-as |
-| `src/Scripts/Enemy.js`, `VerticalEnemy.js` | Inimigos que patrulham entre dois pontos |
-| `src/Scripts/CloudSpawnBoxes.js` | Raycast da nuvem boa e caixas |
-| `src/Scripts/Fisica.js` | Corpos, colisões, sensores e raycast (Rapier) |
-| `src/Scripts/ScoreManager.js`, `CoinPickup.js` | Pontuação e moedas |
-| `src/Prefabs/` | Fundo, plataformas, moeda, nuvens, limite, checkpoint, inimigos e caixa |
-| `public/assets/` | Sprites e sons |
+A versão 2D está publicada em [fefogaca.github.io/UBI_DJWM-JogoPratica](https://fefogaca.github.io/UBI_DJWM-JogoPratica/).
 
 ## Autor
 
