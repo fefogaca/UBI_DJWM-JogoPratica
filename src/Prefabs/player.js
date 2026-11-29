@@ -3,21 +3,19 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const loader = new GLTFLoader();
 
-// Carrega o soldado e as animações que vêm dentro do .glb
+// carrega o soldado e as animações que vêm no .glb
 export async function criarJogador() {
     const gltf = await loader.loadAsync('assets/Models/Soldier.glb');
 
     const modelo = gltf.scene;
     modelo.name = 'Model';
 
-    // o Player é um Group vazio e o modelo vai lá para dentro,
-    // é sempre com o Group que trabalhamos (mexer, câmara, scripts)
+    // o modelo fica dentro de um Group vazio, é com o Group que trabalhamos
     const jogador = new THREE.Group();
     jogador.name = 'Player';
     jogador.add(modelo);
 
-    // o Animator vai buscar as animações aqui
-    jogador.userData.animations = gltf.animations;
+    jogador.userData.animations = gltf.animations; // para o Animator usar
     console.log('Animações:', gltf.animations.map((animacao) => animacao.name));
 
     return jogador;

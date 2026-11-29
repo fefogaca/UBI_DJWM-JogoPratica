@@ -1,16 +1,14 @@
 import { Time } from './Time.js';
 
-// Só existe um GameManager no jogo inteiro (singleton).
-// O que tiver de passar de uma cena para a outra vai para o localStorage.
+// só há um GameManager no jogo todo (singleton)
 export class GameManager {
     static instance = null;
     music = new Audio();
     score = 0;
 
     constructor() {
-        // se alguém tentar criar outro, recebe o que já existe
         if (GameManager.instance !== null) {
-            return GameManager.instance;
+            return GameManager.instance; // já existe, devolve esse
         }
         GameManager.instance = this;
     }

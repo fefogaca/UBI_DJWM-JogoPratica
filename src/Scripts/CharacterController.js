@@ -1,7 +1,6 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 
-// Trata do collider (uma cápsula) e de mexer a personagem.
-// Não precisa de Rigidbody dinâmico: é o controller que decide onde ela pode ir.
+// Trata do collider (cápsula) e do movimento da personagem, sem Rigidbody dinâmico
 export class CharacterController {
     isGrounded = false;
     #body;
@@ -13,8 +12,7 @@ export class CharacterController {
         this.object = object;
         this.object.userData.characterController = this;
 
-        // nasce um bocadinho acima para não ficar enfiada no chão,
-        // logo no primeiro frame a gravidade pousa-a
+        // nasce um pouco acima para não ficar enfiada no chão
         const pos = object.position;
         this.#body = physics.createRigidBody(
             RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(pos.x, pos.y + 0.05, pos.z),
@@ -27,7 +25,7 @@ export class CharacterController {
         this.#controller = physics.createCharacterController(0.01);
     }
 
-    // Tenta mexer a personagem; se houver um collider no caminho, pára nele
+    // move a personagem e para nos colliders que encontrar pelo caminho
     move(movement) {
         this.#controller.computeColliderMovement(this.#collider, movement);
         const corrected = this.#controller.computedMovement();
