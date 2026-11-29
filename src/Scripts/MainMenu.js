@@ -6,4 +6,9 @@ export class MainMenu {
     newGame() {
         SceneManager.loadScene(this.levelToLoad);
     }
+
+    quitGame() {
+        // volta ao menu da raiz do site, onde se escolhe o jogo
+        window.location.href = '../';
+    }
 }
