@@ -34,6 +34,10 @@ export class Player {
         // e outra vez em baixo quando o movimento é multiplicado pelo dt
         this.#moveDirection.y -= this.gravity * dt;
 
+        // Desafio 1: a animação depende de quanto anda no eixo Z
+        // (o abs é para andar para trás também contar)
+        this.object.userData.animator.setFloat('speed', Math.abs(this.#moveDirection.z));
+
         this.#characterController.move(this.#moveDirection.clone().multiplyScalar(dt));
     }
 }

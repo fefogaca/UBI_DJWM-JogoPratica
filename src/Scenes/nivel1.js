@@ -3,6 +3,7 @@ import GUI from 'lil-gui';
 import * as THREE from 'three';
 import { playerController } from '../Animation/playerController.js';
 import { criarChao } from '../Prefabs/ground.js';
+import { criarParede } from '../Prefabs/parede.js';
 import { criarJogador } from '../Prefabs/player.js';
 import { Animator } from '../Scripts/Animator.js';
 import { CharacterController } from '../Scripts/CharacterController.js';
@@ -57,7 +58,23 @@ player.add(light, light.target);
 const chao = await criarChao(fisica);
 scene.add(chao);
 
+// Desafio 2: paredes à volta do chão (20 x 20) para ele não cair.
+// A do fundo e a da esquerda veem-se; a da direita e a de trás são invisíveis
+// (a de trás assim também não tapa a câmara quando ele recua)
+const paredes = [
+    await criarParede(fisica, 'WallBack', 0, -10.5, 22, 1),
+    await criarParede(fisica, 'WallLeft', -10.5, 0, 1, 22),
+    await criarParede(fisica, 'WallRight', 10.5, 0, 1, 22, false),
+    await criarParede(fisica, 'WallFront', 0, 10.5, 22, 1, false),
+];
+scene.add(...paredes);
+
 const gameManager = new GameManager();
+
+// Desafio 3: música de fundo. O browser só deixa tocar som depois de
+// a pessoa mexer na página, por isso começa na primeira tecla
+gameManager.music.loop = true;
+window.addEventListener('keydown', () => gameManager.playMusic('assets/Sounds/musicaDeFundo.mp3'), { once: true });
 
 // Scripts
 const playerScript = new Player(player);
@@ -70,7 +87,7 @@ gui.add(playerScript, 'speed', 0, 20, 0.1);
 gui.add(playerScript, 'jumpSpeed', 0, 20, 0.1);
 gui.add(playerScript, 'gravity', 0, 50, 0.1);
 gui.add(playerAnimator, 'currentState').listen();
-gui.add(playerAnimator.parameters, 'speed', 0, 1, 0.01).listen();
+gui.add(playerAnimator.parameters, 'speed', 0, 20, 0.01).listen();
 
 // Ciclo de jogo
 let previousTime = performance.now();
