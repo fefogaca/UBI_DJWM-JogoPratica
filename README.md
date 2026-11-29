@@ -11,7 +11,7 @@ Trabalho da disciplina de **Desenvolvimento de Jogos Web e Móveis** — Inform�
 ## Início rápido
 
 ```bash
-git clone https://github.com/fefogaca/UBI_DJWM-JogoPratica.git
+git clone -b jogo2d https://github.com/fefogaca/UBI_DJWM-JogoPratica.git
 cd UBI_DJWM-JogoPratica
 npm install
 npm run dev
