@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Abre [http://localhost:5173](http://localhost:5173). **Jogar** entra no nível.
+Abre [http://localhost:5173](http://localhost:5173). **Jogar** entra no nível e **Sair** volta ao menu do site, onde se escolhe o jogo.
 
 Para gerar a versão estática: `npm run build` e `npm run preview`.
 
@@ -32,7 +32,7 @@ No painel **Inspector** dá para mudar a velocidade, o salto e a gravidade, liga
 | Ficheiro | Responsabilidade |
 |---|---|
 | `index.html`, `nivel1.html` | Uma cena por página: menu e nível 1 |
-| `src/Scripts/MainMenu.js`, `SceneManager.js` | Botão do menu e troca de cena |
+| `src/Scripts/MainMenu.js`, `SceneManager.js` | Botões do menu e troca de cena |
 | `src/Prefabs/player.js` | Carrega o modelo `Soldier.glb` e as animações |
 | `src/Prefabs/ground.js`, `parede.js` | Chão e paredes com collider |
 | `src/Scripts/Player.js`, `Input.js` | Movimento e salto |
