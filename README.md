@@ -2,7 +2,7 @@
 
 # Jogo 3D
 
-Jogo 3D no browser, feito a partir da ficha 9. O Three.js desenha a cena, o Rapier (versão 3D) trata da física e o Vite serve as páginas. O jogo 2D está na branch [`jogo2d`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/jogo2d).
+Jogo 3D no browser, feito a partir da ficha 9. O Three.js desenha a cena, o Rapier (versão 3D) trata da física e o Vite serve as páginas: menu e nível. O jogo 2D está na branch [`jogo2d`](https://github.com/fefogaca/UBI_DJWM-JogoPratica/tree/jogo2d).
 
 ## Contexto
 
@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Abre [http://localhost:5173/nivel1.html](http://localhost:5173/nivel1.html).
+Abre [http://localhost:5173](http://localhost:5173). **Jogar** entra no nível.
 
 Para gerar a versão estática: `npm run build` e `npm run preview`.
 
@@ -31,7 +31,8 @@ No painel **Inspector** dá para mudar a velocidade, o salto e a gravidade. Com 
 
 | Ficheiro | Responsabilidade |
 |---|---|
-| `nivel1.html`, `src/Scenes/nivel1.js` | Cena do nível 1 |
+| `index.html`, `nivel1.html` | Uma cena por página: menu e nível 1 |
+| `src/Scripts/MainMenu.js`, `SceneManager.js` | Botão do menu e troca de cena |
 | `src/Prefabs/player.js` | Carrega o modelo `Soldier.glb` e as animações |
 | `src/Prefabs/ground.js`, `parede.js` | Chão e paredes com collider |
 | `src/Scripts/Player.js`, `Input.js` | Movimento e salto |
