@@ -1,0 +1,17 @@
+# o site é publicado pelo workflow do main, aqui só se pede para voltar a publicar
+name: Deploy
+
+on:
+  push:
+    branches: [jogo3d]
+
+permissions:
+  actions: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
