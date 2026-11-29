@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Abre [http://localhost:5173](http://localhost:5173). **Jogar** entra no nível, **Créditos** mostra a ficha e **Sair** tenta fechar o separador.
+Abre [http://localhost:5173](http://localhost:5173). **Jogar** entra no nível, **Créditos** mostra a ficha e **Sair** volta ao menu do site, onde se escolhe o jogo.
 
 Para gerar a versão estática: `npm run build` e `npm run preview`.
 

@@ -31,16 +31,6 @@ body {
     cursor: pointer;
 }
 
-.despedida-ativa {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    text-align: center;
-    background: #314d79;
-}
-
 @media (max-width: 700px) {
     html {
         font-size: 16px;

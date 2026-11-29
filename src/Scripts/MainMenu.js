@@ -13,17 +13,7 @@ export class MainMenu {
     }
 
     quitGame() {
-        window.close();
-
-        // Os browsers só permitem fechar janelas abertas por JavaScript.
-        window.setTimeout(() => {
-            document.body.classList.add('despedida-ativa');
-            document.body.innerHTML = `
-                <main class="despedida" role="status">
-                    <h1>Obrigado por jogar!</h1>
-                    <p>Pode fechar este separador em segurança.</p>
-                </main>
-            `;
-        }, 100);
+        // volta ao menu da raiz do site, onde se escolhe o jogo
+        window.location.href = '../';
     }
 }
