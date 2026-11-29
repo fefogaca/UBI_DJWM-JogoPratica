@@ -31,6 +31,12 @@
                 font-size: 2rem;
             }
 
+            #gui p {
+                margin: 0;
+                color: white;
+                font-size: 1rem;
+            }
+
             #gui button {
                 width: 10rem;
                 height: 1.875rem;
@@ -51,6 +57,20 @@
             <h1>Escolhe o jogo</h1>
             <button type="button" onclick="location.href = 'jogo2d/'">Jogo 2D</button>
             <button type="button" onclick="location.href = 'jogo3d/'">Jogo 3D</button>
+            <button id="btnQuit" type="button">Sair</button>
         </main>
+        <script>
+            document.querySelector('#btnQuit').addEventListener('click', () => {
+                window.close();
+
+                // Os browsers só permitem fechar janelas abertas por JavaScript.
+                window.setTimeout(() => {
+                    document.querySelector('#gui').innerHTML = `
+                        <h1>Obrigado por jogar!</h1>
+                        <p>Pode fechar este separador em segurança.</p>
+                    `;
+                }, 100);
+            });
+        </script>
     </body>
 </html>
