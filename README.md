@@ -29,7 +29,14 @@ npm run dev
 
 Também dá para clonar logo a branch que interessa: `git clone -b jogo2d https://github.com/fefogaca/UBI_DJWM-JogoPratica.git`.
 
-A versão 2D está publicada em [fefogaca.github.io/UBI_DJWM-JogoPratica](https://fefogaca.github.io/UBI_DJWM-JogoPratica/).
+## Jogar no browser
+
+Os dois jogos estão publicados no GitHub Pages:
+
+- Jogo 2D: [fefogaca.github.io/UBI_DJWM-JogoPratica/jogo2d](https://fefogaca.github.io/UBI_DJWM-JogoPratica/jogo2d/)
+- Jogo 3D: [fefogaca.github.io/UBI_DJWM-JogoPratica/jogo3d](https://fefogaca.github.io/UBI_DJWM-JogoPratica/jogo3d/)
+
+O workflow do `main` faz a build das branches `jogo2d` e `jogo3d` e publica as duas. Sempre que há push numa delas, o site volta a ser publicado.
 
 ## Autor
 

@@ -1,0 +1,52 @@
+# faz o build do jogo2d e do jogo3d e publica os dois no github pages
+# (o jogo2d fica em /jogo2d/ e o jogo3d em /jogo3d/)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # as branches jogo2d e jogo3d chamam isto quando há push
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: jogo2d
+          path: jogo2d
+      - uses: actions/checkout@v4
+        with:
+          ref: jogo3d
+          path: jogo3d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+        working-directory: jogo2d
+      - run: npm ci && npm run build
+        working-directory: jogo3d
+      # página inicial na raiz e cada jogo na sua pasta
+      - run: |
+          mkdir site
+          cp index.html site/
+          cp -r jogo2d/dist site/jogo2d
+          cp -r jogo3d/dist site/jogo3d
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
